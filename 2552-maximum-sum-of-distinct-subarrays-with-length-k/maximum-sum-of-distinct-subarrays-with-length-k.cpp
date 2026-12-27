@@ -2,26 +2,28 @@ class Solution {
 public:
     long long maximumSubarraySum(vector<int>& nums, int k) {
         unordered_map<int, int> mp;
-        long long sum = 0, ans = 0;
+        long long sum = 0, maxi = 0;
+        int i = 0;
 
-        for (int i = 0; i < nums.size(); i++) {
-            sum += nums[i];
-            mp[nums[i]]++;
+        for (int j = 0; j < nums.size(); j++) {
 
-            // Keep window size = k
-            if (i >= k) {
-                sum -= nums[i - k];
-                mp[nums[i - k]]--;
-                if (mp[nums[i - k]] == 0)
-                    mp.erase(nums[i - k]);
+            sum += nums[j];
+            mp[nums[j]]++;
+            if (j - i + 1 > k) {
+                sum -= nums[i];
+
+                mp[nums[i]]--;
+
+                if (mp[nums[i]] == 0)
+                    mp.erase(nums[i]);
+
+                i++;
             }
-
-            // Check if window is valid
-            if (i >= k - 1 && mp.size() == k) {
-                ans = max(ans, sum);
+            if (j - i + 1 == k && mp.size() == k) {
+                maxi = max(maxi, sum);
             }
         }
 
-        return ans;
+        return maxi;
     }
 };
